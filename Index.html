@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module — GitHub & Portfolio</title>
+<style>
+:root{--ink:#17252b;--muted:#65747a;--green:#176b57;--orange:#e77f45;--line:#e4e9e6;--soft:#f7f9f7;--pale:#eaf3ee}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(--ink);overflow:hidden}
+.deck{height:100%;position:relative}
+.slide{position:absolute;inset:0;display:none;padding:clamp(22px,4.2vw,58px) clamp(22px,6vw,82px) 76px;background:#fff;overflow-y:auto;overflow-x:hidden}
+.slide.active{display:flex;flex-direction:column;animation:fade .2s ease}
+@keyframes fade{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:clamp(22px,3.2vh,36px)}
+.brand{font-weight:800;color:var(--green);letter-spacing:1.4px;font-size:11px;text-transform:uppercase}
+.module{font-size:10px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;text-align:right}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+h1{font-size:clamp(40px,6.3vw,70px);line-height:1.03;letter-spacing:-2.8px;margin:0 0 17px;max-width:760px}
+h1 span,h2 span{color:var(--green)}
+h2{font-size:clamp(29px,4vw,46px);letter-spacing:-1.5px;line-height:1.12;margin:0 0 10px}
+h3{font-size:16px;line-height:1.25;margin:0 0 8px}
+p{margin:0}
+.lead{font-size:clamp(15px,1.7vw,19px);line-height:1.55;color:#58686d;max-width:690px}
+.sub{color:var(--muted);font-size:13px;line-height:1.5;max-width:780px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:38px;align-items:center;flex:1;min-height:0}
+.hero-panel{border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:var(--soft)}
+.hero-panel h3{color:var(--green);margin-bottom:12px}
+.hero-line{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.hero-line b{color:var(--orange);font-size:11px;padding-top:2px}
+.hero-line span{font-size:13px;line-height:1.4;color:#4e5e62}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pill{border:1px solid #dce8e0;background:#f7faf8;color:var(--green);border-radius:20px;padding:6px 10px;font-size:10px;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:17px 18px;background:#fff;min-width:0}
+.num{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:7px;background:var(--pale);color:var(--green);font-weight:800;font-size:11px;margin-bottom:11px}
+.card p{font-size:12px;line-height:1.5;color:var(--muted)}
+.step{border-top:3px solid var(--green);background:var(--soft);padding:16px;border-radius:0 0 11px 11px;min-width:0}
+.step b{display:block;font-size:10px;color:var(--orange);letter-spacing:.8px;margin-bottom:8px}
+.step p{font-size:12px;line-height:1.55;color:#526166}
+.note{margin-top:16px;padding:12px 14px;background:#fff8f3;border-left:3px solid var(--orange);font-size:11px;line-height:1.5;color:#5c514b;border-radius:0 7px 7px 0}
+.repo-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:9px}
+.repo{padding:11px 12px;background:var(--soft);border:1px solid var(--line);border-radius:8px;font-family:Consolas,monospace;font-size:11px;color:var(--green);overflow-wrap:anywhere}
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}
+.check{padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:11px;color:#526166}
+.check:before{content:"✓";color:var(--green);font-weight:800;margin-right:7px}
+.portfolios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:18px}
+.portfolio{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:#fff;min-width:0}
+.portfolio:hover{border-color:var(--green);background:#fbfdfb}
+.badge{width:31px;height:31px;border-radius:8px;background:var(--pale);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:11px;flex-shrink:0}
+.portfolio strong{font-size:12px;display:block;line-height:1.3}
+.portfolio small{font-size:10px;color:var(--muted);display:block;margin-top:3px;line-height:1.35;overflow-wrap:anywhere}
+.arrow{margin-left:auto;color:var(--green);font-size:17px;flex-shrink:0}
+.publish{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}
+.list{border:1px solid var(--line);border-radius:12px;padding:17px 18px;min-width:0}
+.item{padding:9px 0;border-bottom:1px solid var(--line);font-size:11px;line-height:1.45;color:#526166}
+.item:last-child{border-bottom:0}
+.item b{color:var(--green);margin-right:7px}
+.url{margin-top:10px;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:12px}
+.url code{font-size:14px;color:var(--green);font-weight:700;overflow-wrap:anywhere}
+.url p{font-size:10px;color:var(--muted);line-height:1.4;margin-top:5px}
+.footer{position:absolute;left:clamp(22px,6vw,82px);right:clamp(22px,6vw,82px);bottom:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#87938e;font-size:9px}
+.controls{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.btn{height:27px;min-width:30px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--green);cursor:pointer}
+.btn:hover{background:var(--pale)}
+.count{min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.progress{position:absolute;bottom:0;left:0;height:3px;background:var(--green);width:20%}
+@media(max-width:760px){
+ body{overflow:hidden}.slide{padding:20px 18px 72px}.hero,.publish{grid-template-columns:1fr;gap:16px}.hero-panel{padding:17px}.grid3{grid-template-columns:1fr}.grid2,.portfolios{grid-template-columns:1fr}.repo-row{grid-template-columns:1fr}.checks{grid-template-columns:1fr 1fr}.top{margin-bottom:22px}.footer{left:18px;right:18px}
+}
+@media(max-height:690px) and (min-width:761px){
+ .slide{padding-top:22px}.top{margin-bottom:18px}.grid3{margin-top:15px}.step{padding:12px}.step p{font-size:11px}.note{margin-top:11px;padding:9px 12px}.publish{margin-top:12px}.list{padding:13px 15px}.item{padding:6px 0}
+}
+
+.slide-three .grid3{margin-top:14px;gap:10px}
+.slide-three .card{padding:12px 14px}
+.slide-three .num{margin-bottom:6px;width:24px;height:24px}
+.slide-three .card h3{font-size:14px;margin-bottom:5px}
+.slide-three .card p{font-size:11px;line-height:1.38}
+.slide-three .repo-heading{margin:13px 0 7px;font-size:14px}
+.slide-three .repo-row{gap:9px;margin:0}
+.slide-three .repo{padding:9px 10px;font-size:10px;line-height:1.3}
+.readme-panel{margin-top:11px;border:1px solid #e4e9e6;border-radius:10px;background:#f7f9f7;padding:12px 14px}
+.readme-panel strong{display:block;color:#176b57;font-size:12px;margin-bottom:9px}
+.readme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 12px}
+.readme-grid span{font-size:11px;line-height:1.3;color:#526166}
+.download-presentation{margin-top:10px;border:1px solid #dce8e0;background:#f7faf8;border-radius:9px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.download-presentation strong{display:block;color:#176b57;font-size:12px}
+.download-presentation small{display:block;color:#65747a;font-size:10px;margin-top:2px}
+.download-presentation a{display:inline-block;background:#176b57;color:#fff;text-decoration:none;font-size:11px;font-weight:700;padding:8px 12px;border-radius:7px;white-space:nowrap}
+.download-presentation a:hover{background:#115441}
+@media(max-width:760px){.readme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.download-presentation{align-items:flex-start;flex-direction:column}.download-presentation a{white-space:normal}}
+@media(max-height:760px) and (min-width:761px){.slide-three{padding-top:20px;padding-bottom:68px}.slide-three .top{margin-bottom:15px}.slide-three .grid3{margin-top:10px}.slide-three .card{padding:10px 12px}.slide-three .readme-panel{margin-top:8px;padding:9px 12px}.slide-three .readme-grid{gap:5px 10px}}
+
+
+/* Page 5 layout correction: content, download action and navigation do not overlap */
+.slide-five{padding-bottom:24px}
+.slide-five .footer{
+ position:static;
+ left:auto;right:auto;bottom:auto;
+ margin-top:auto;
+ padding-top:14px;
+ min-height:34px;
+ background:#fff;
+}
+.slide-five .download-presentation{
+ margin-top:12px;
+ padding:12px 15px;
+ min-height:58px;
+ flex:0 0 auto;
+}
+.slide-five .download-presentation > div{min-width:0}
+.slide-five .download-presentation a{
+ flex:0 0 auto;
+ text-align:center;
+}
+.slide-five .progress{position:absolute;bottom:0;left:0}
+@media(max-width:760px){
+ .slide-five{padding-bottom:24px}
+ .slide-five .footer{margin-top:14px;flex-wrap:wrap;align-items:flex-start}
+ .slide-five .download-presentation{margin-top:12px}
+ .slide-five .download-presentation a{width:100%;text-align:center}
+}
+@media(max-height:760px) and (min-width:761px){
+ .slide-five{padding-top:20px}
+ .slide-five .top{margin-bottom:15px}
+ .slide-five .publish{margin-top:12px}
+ .slide-five .list{padding:13px 15px}
+ .slide-five .item{padding:7px 0}
+ .slide-five .note{margin-top:10px;padding:9px 12px}
+ .slide-five .download-presentation{margin-top:8px;min-height:48px;padding:8px 12px}
+ .slide-five .footer{padding-top:8px}
+}
+
+</style>
+</head>
+<body>
+<main class="deck" aria-label="GitHub and Portfolio presentation">
+<section class="slide active">
+ <div class="top"><div class="brand">Learning Module</div><div class="module">Module · GitHub & Portfolio</div></div>
+ <div class="hero">
+  <div><div class="eyebrow">Build · Organise · Publish</div><h1>GitHub <span>&</span><br>Portfolio</h1><p class="lead">Create your GitHub account, organise your projects and publish a professional portfolio website to showcase your skills and work.</p><div class="pills"><span class="pill">GitHub basics</span><span class="pill">Project showcase</span><span class="pill">GitHub Pages</span></div></div>
+  <div class="hero-panel"><h3>In this module</h3><div class="hero-line"><b>01</b><span>Create a GitHub account and repository</span></div><div class="hero-line"><b>02</b><span>Organise and document your projects</span></div><div class="hero-line"><b>03</b><span>Build and publish a portfolio website</span></div></div>
+ </div>
+ <div class="footer"><span>GitHub & Portfolio · Practical learning module</span><div class="controls"><span class="count">01 / 05</span><button class="btn" onclick="prev()">←</button><button class="btn" onclick="next()">→</button></div></div><div class="progress"></div>
+</section>
+<section class="slide">
+ <div class="top"><div class="brand">01 · GitHub Basics</div><div class="module">Account · Repository · Upload</div></div>
+ <div class="eyebrow">Start with the essentials</div><h2>Create your GitHub account<br>and first repository.</h2><p class="sub">A simple workflow to publish your projects online.</p>
+ <div class="grid3">
+  <div class="step"><b>01 · OPEN GITHUB</b><h3>Create an account</h3><p>Visit github.com, select Sign up, enter your email and create a password. Verify your email and complete the account setup.</p></div>
+  <div class="step"><b>02 · CREATE REPOSITORY</b><h3>Set up a project space</h3><p>Sign in, click + → New repository, add a clear name, choose Public for a portfolio, add README.md and click Create repository.</p></div>
+  <div class="step"><b>03 · UPLOAD PROJECT</b><h3>Add your files</h3><p>Open the repository, select Add file → Upload files, drag and drop project files, add a commit message and click Commit changes.</p></div>
+ </div>
+ <div class="note"><b>Important:</b> Upload source files, not passwords or private data.</div>
+ <div class="footer"><span>Outcome: Your project is stored in a version-controlled repository and can be shared using its URL.</span><div class="controls"><span class="count">02 / 05</span><button class="btn" onclick="prev()">←</button><button class="btn" onclick="next()">→</button></div></div><div class="progress"></div>
+</section>
+<section class="slide slide-three">
+ <div class="top"><div class="brand">02 · Project Showcase</div><div class="module">Organise your GitHub profile</div></div>
+ <div class="eyebrow">Make your work easy to explore</div>
+ <h2>Organise all projects<br>in one GitHub profile.</h2>
+ <p class="sub">Use separate repositories with clear names, documentation and screenshots.</p>
+ <div class="grid3">
+  <div class="card"><div class="num">A</div><h3>Automation projects</h3><p>Google Sheets MIS automation<br>Email report generator<br>Certificate generator</p></div>
+  <div class="card"><div class="num">B</div><h3>Power BI projects</h3><p>Sales dashboard<br>Student performance dashboard<br>Operations KPI dashboard</p></div>
+  <div class="card"><div class="num">C</div><h3>Data &amp; Python projects</h3><p>Data cleaning<br>Exploratory analysis<br>Prediction model · SQL case study</p></div>
+ </div>
+ <h3 class="repo-heading">Repository naming examples</h3>
+ <div class="repo-row"><div class="repo">student-performance-dashboard</div><div class="repo">sales-report-automation</div><div class="repo">customer-churn-analysis</div></div>
+ <div class="readme-panel"><strong>README.md — What every project should include</strong>
+  <div class="readme-grid"><span>✓ Project objective</span><span>✓ Tools used</span><span>✓ Dataset / source note</span><span>✓ Key findings</span><span>✓ Screenshots</span><span>✓ Outcome</span></div>
+ </div>
+ <div class="footer"><span>Every repository should clearly explain what you built and why.</span><div class="controls"><span class="count">03 / 05</span><button class="btn" onclick="prev()">←</button><button class="btn" onclick="next()">→</button></div></div><div class="progress"></div>
+</section>
+<section class="slide">
+ <div class="top"><div class="brand">03 · Portfolio Examples</div><div class="module">Four sample portfolio websites</div></div>
+ <div class="eyebrow">A portfolio is your professional project showcase</div><h2>Explore these <span>4 sample portfolios.</span></h2><p class="sub">Review how each portfolio presents a profile, projects, skills, education and contact information.</p>
+ <div class="portfolios">
+  <a class="portfolio" href="https://aniket-lcf.github.io/portfolios1-rohankulkarni/" target="_blank" rel="noopener"><span class="badge">01</span><span><strong>Rohan Kulkarni</strong><small>Data Analyst portfolio · Open sample ↗</small></span><span class="arrow">↗</span></a>
+  <a class="portfolio" href="https://aniket-lcf.github.io/portfolios2-aarohideshmukh/" target="_blank" rel="noopener"><span class="badge">02</span><span><strong>Aarohi Deshmukh</strong><small>Data Analyst portfolio · Open sample ↗</small></span><span class="arrow">↗</span></a>
+  <a class="portfolio" href="https://aniket-lcf.github.io/portfolios3-yashpatil/" target="_blank" rel="noopener"><span class="badge">03</span><span><strong>Yash Patil</strong><small>MIS Executive / Junior Data Executive · Open sample ↗</small></span><span class="arrow">↗</span></a>
+  <a class="portfolio" href="https://aniket-lcf.github.io/portfolios4-aaravdeshmukh/" target="_blank" rel="noopener"><span class="badge">04</span><span><strong>Aarav Deshmukh</strong><small>Computer Engineer / Data Analytics · Open sample ↗</small></span><span class="arrow">↗</span></a>
+ </div>
+ <div class="note">A strong portfolio includes: full name and target role · professional summary · skills · education · 3–5 featured projects · certifications or volunteering · languages · contact links · downloadable resume.</div>
+ <div class="footer"><span>Use the samples for inspiration and make your own portfolio authentic.</span><div class="controls"><span class="count">04 / 05</span><button class="btn" onclick="prev()">←</button><button class="btn" onclick="next()">→</button></div></div><div class="progress"></div>
+</section>
+<section class="slide slide-five">
+ <div class="top"><div class="brand">04 · Portfolio & GitHub Pages</div><div class="module">Publish your website</div></div>
+ <div class="eyebrow">From HTML file to live website</div><h2>Build a portfolio website<br>and publish it.</h2><p class="sub">A portfolio is your professional project showcase—not just a list of skills.</p>
+ <div class="publish">
+  <div class="list"><h3>Portfolio website sections</h3><div class="item"><b>01</b>Profile: full name, target role, phone, email, LinkedIn, GitHub and summary.</div><div class="item"><b>02</b>Project cards: objective, tools, key findings, outcome and repository link.</div><div class="item"><b>03</b>Create a repository named username.github.io and upload index.html and project files.</div></div>
+  <div class="list"><h3>Publish with GitHub Pages</h3><div class="item"><b>01</b>Open Settings → Pages.</div><div class="item"><b>02</b>Select Deploy from a branch.</div><div class="item"><b>03</b>Choose main / root and Save.</div><div class="item"><b>04</b>Open https://username.github.io</div><div class="url"><code>https://username.github.io</code><p>Replace username with your GitHub username.</p></div></div>
+ </div>
+ <div class="note"><b>Before publishing:</b> Check mobile layout, test every link and use only contact details you are comfortable sharing publicly.</div>
+ <div class="download-presentation"><div><strong>GitHub &amp; Portfolio</strong><small>Editable 5-slide presentation</small></div><a href="GitHub_and_Portfolio.pptx" download>Download Presentation (.pptx) ↓</a></div>
+ <div class="footer"><span>Build it · Document it · Publish it · Share it</span><div class="controls"><span class="count">05 / 05</span><button class="btn" onclick="prev()">←</button><button class="btn" onclick="next()">→</button></div></div><div class="progress"></div>
+</section>
+</main>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let n=0;
+function show(i){n=(i+slides.length)%slides.length;slides.forEach((s,j)=>{s.classList.toggle('active',j===n);let p=s.querySelector('.progress');if(p)p.style.width=((n+1)/slides.length*100)+'%';});}
+function next(){show(n+1)}function prev(){show(n-1)}
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});show(0);
+</script>
+</body></html>
